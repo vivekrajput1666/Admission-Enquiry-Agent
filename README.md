@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Admission Enquiry Agent
 
-## Getting Started
+Website, admissions chat, lead form and admin dashboard for an AI / full stack training institute.
+Next.js (App Router), TypeScript, Tailwind CSS, Neon Postgres.
 
-First, run the development server:
+## Edit institute details
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Everything (name, courses, fees, durations, batches, call times, FAQ, contact, placement text)
+is in `data/institute.json`. The website and the chat both read it.
+
+- Set `isSampleData` to `false` once the real details are in. This removes the sample banner.
+- Keep placement wording truthful; the chat repeats it.
+- Demo-mode answers about coding experience use the first FAQ entry (its Hindi and Hinglish
+  versions are in `lib/agent.ts`).
+- After editing, run `npm test` (some tests expect the sample fees) and redeploy: `npx vercel --prod`.
+
+## Run locally
+
+```powershell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local`, fill it in, then:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm run db:migrate
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+npm run dev
+```
 
-## Learn More
+## Admin
 
-To learn more about Next.js, take a look at the following resources:
+Open `/admin` and sign in with the `ADMIN_PASSWORD` value. Sessions last 8 hours.
+To change the password, update the environment variable and redeploy; everyone is signed out.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Chat
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Without `LLM_API_KEY` the chat runs in demo mode and answers from `data/institute.json`.
+To use an AI model set these (the provider code is all in `lib/llm.ts`):
 
-## Deploy on Vercel
+| Provider | `LLM_PROVIDER` | `LLM_BASE_URL` | `LLM_MODEL` |
+|---|---|---|---|
+| Claude | `anthropic` | (empty) | `claude-haiku-5-5` |
+| Google Gemini | `openai-compatible` | `https://generativelanguage.googleapis.com/v1beta/openai` | a model from your AI Studio |
+| Groq | `openai-compatible` | `https://api.groq.com/openai/v1` | a model from your Groq console |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Live setup: Google Gemini free tier, `gemini-3.5-flash-lite`. On the free tier Google may use and
+human-review chat text, so phone numbers and email addresses are removed before sending (names are
+not). Read the terms at https://aistudio.google.com/docs/terms.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In AI mode, discount questions and common out-of-scope topics (hostel, EMI, certificates, other
+courses) are still answered by fixed text, and any reply containing a number
+that is not in the institute file is replaced with "the team will confirm".
+
+## Tests
+
+```powershell
+npm run lint
+```
+
+```powershell
+npm run typecheck
+```
+
+```powershell
+npm test
+```
+
+Browser tests need a build, and `ADMIN_PASSWORD` in the shell. They create leads named
+`E2E Test ...`; remove them with `node --env-file=.env.local scripts/cleanup-e2e.mjs`
+(this also resets rate limit counters). Set `E2E_BASE_URL` to test a live site.
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run test:e2e
+```
+
+To send the 20 test questions to a live site and check admin protection:
+
+```powershell
+node scripts/check-live.mjs https://admission-enquiry-agent.vercel.app
+```
+
+This uses up one minute of your own chat limit.
+
+## Deploy
+
+Live: https://admission-enquiry-agent.vercel.app (Vercel project `admission-enquiry-agent`).
+Redeploy with `npx vercel --prod`. Environment variables are set in the Vercel project settings.

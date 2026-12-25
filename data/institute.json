@@ -1,0 +1,68 @@
+{
+  "isSampleData": true,
+  "name": "Sample AI & Full Stack Institute",
+  "shortName": "Sample Institute",
+  "tagline": "Learn to build real web and AI applications",
+  "intro": "Practical, project-based courses in full stack development and applied AI, for students, graduates and working professionals.",
+  "contact": {
+    "phone": "+91 00000 00000 (sample)",
+    "email": "admissions@example.com",
+    "address": "Sample Address, Your City (sample)",
+    "hours": "Monday to Saturday, 10 AM to 6 PM (sample)"
+  },
+  "courses": [
+    {
+      "id": "full-stack",
+      "name": "Full Stack Web Development",
+      "keywords": ["full stack", "fullstack", "web development", "web dev", "mern", "react", "next.js", "फुल स्टैक", "वेब"],
+      "summary": "HTML, CSS, JavaScript, TypeScript, React, Next.js, APIs and databases.",
+      "duration": "6 months",
+      "feeInr": 45000,
+      "topics": ["HTML, CSS and JavaScript", "TypeScript and React", "Next.js and APIs", "SQL databases and deployment"]
+    },
+    {
+      "id": "ai-engineering",
+      "name": "AI Engineering",
+      "keywords": ["ai engineering", "artificial intelligence", "ai course", "machine learning", "llm", "gen ai", "genai", "python", "एआई"],
+      "summary": "Python, machine learning basics, large language models and AI agents.",
+      "duration": "4 months",
+      "feeInr": 40000,
+      "topics": ["Python for AI", "Machine learning basics", "Working with LLM APIs", "Building and testing AI agents"]
+    },
+    {
+      "id": "full-stack-ai",
+      "name": "Full Stack + AI Program",
+      "keywords": ["full stack + ai", "full stack ai", "full stack and ai", "combo", "combined"],
+      "summary": "The full stack course plus AI engineering, with a capstone project.",
+      "duration": "9 months",
+      "feeInr": 75000,
+      "topics": ["Everything in Full Stack", "Everything in AI Engineering", "Capstone project"]
+    }
+  ],
+  "batches": [
+    { "name": "Morning", "days": "Monday to Friday", "time": "8:00 AM to 10:00 AM" },
+    { "name": "Evening", "days": "Monday to Friday", "time": "7:00 PM to 9:00 PM" },
+    { "name": "Weekend", "days": "Saturday and Sunday", "time": "10:00 AM to 2:00 PM" }
+  ],
+  "callTimes": ["Morning (10 AM to 12 PM)", "Afternoon (12 PM to 4 PM)", "Evening (4 PM to 6 PM)"],
+  "whyChooseUs": [
+    { "title": "Project-based learning", "text": "You build working applications throughout the course." },
+    { "title": "Flexible batches", "text": "Choose a morning, evening or weekend batch." },
+    { "title": "Clear syllabus", "text": "Every course lists its topics and duration up front." }
+  ],
+  "placementSupport": {
+    "items": ["Resume and portfolio reviews", "Mock interviews", "Guidance on applying for jobs"],
+    "disclaimer": "Placement support is assistance only. We do not guarantee a job or a salary.",
+    "summary": {
+      "en": "Placement support includes resume and portfolio reviews, mock interviews and guidance on applying. We do not guarantee a job or a salary.",
+      "hi": "प्लेसमेंट सहायता में रिज़्यूमे और पोर्टफोलियो रिव्यू, मॉक इंटरव्यू और नौकरी के आवेदन में मार्गदर्शन शामिल है। हम नौकरी या सैलरी की गारंटी नहीं देते।",
+      "hinglish": "Placement support mein resume aur portfolio review, mock interviews aur job apply karne ki guidance milti hai. Hum job ya salary ki guarantee nahi dete."
+    }
+  },
+  "faq": [
+    { "q": "Do I need coding experience to join?", "a": "No. The Full Stack course starts from the basics. For AI Engineering, basic programming knowledge helps." },
+    { "q": "Which batch timings are available?", "a": "Morning and evening batches run Monday to Friday. The weekend batch runs Saturday and Sunday." },
+    { "q": "Do you guarantee a job?", "a": "No. We offer placement support, but we do not guarantee a job or a salary." },
+    { "q": "How do I apply?", "a": "Send the enquiry form and the admissions team will call you at your preferred time." }
+  ]
+}
